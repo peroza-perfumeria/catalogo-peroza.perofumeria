@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de perfumes 2025</title>
+<meta name="claude:search" content="Catálogo web de perfumes 2025. Se organiza en perfumería árabe, nicho y diseñador, y dentro de cada una en masculino, femenino y unisex; también se puede buscar por nombre o marca; cada tarjeta muestra la descripción de la fragancia y los tamaños disponibles. Diseño en negro y blanco con tipografía ancha en mayúsculas y logo NP en serif, tipo catálogo de perfumería. Otros nombres: tienda de perfumes, lista de fragancias.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@500;700&display=swap">
+<style>
+:root{--bg:#000;--card:#0c0c0c;--ink:#fff;--mut:#9a9a9a;--gold:#fff;--line:#242424;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 Montserrat,system-ui,sans-serif}
+header{padding:48px 20px 24px;text-align:center}
+h1{font:800 clamp(26px,7vw,52px)/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:28px 0 0}
+h1 span{color:var(--gold)}
+.logo{font:500 clamp(72px,20vw,128px)/1 'Playfair Display',Georgia,serif}.sub{font:700 clamp(26px,7vw,44px)/1 'Playfair Display',Georgia,serif;margin-top:-6px}
+header p{color:var(--mut);margin:14px 0 0}
+.bar{display:flex;gap:10px;max-width:900px;margin:0 auto;padding:0 20px 20px;flex-wrap:wrap}
+.bar input,.bar select{flex:1 1 200px;padding:12px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:0 20px 56px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.b{font:600 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.n{font:800 18px/1.2 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:6px 0 8px}
+.d{color:var(--mut);margin:0 0 10px}
+.s{font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.nt{font-size:13px;margin:0 0 8px}
+.tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:0 20px 12px;overflow-x:auto}.tabs button{flex:0 0 auto;padding:10px 16px;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;font:800 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.tabs.sm button{font-weight:600}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bk{cursor:pointer;text-align:left;color:var(--ink);font:inherit}.bk:hover{border-color:var(--ink)}.back{grid-column:1/-1;justify-self:start;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 12px Montserrat,sans-serif;cursor:pointer}
+.cta{max-width:1100px;margin:0 auto;padding:40px 20px 72px;text-align:center;border-top:1px solid var(--line)}.cta h2{font:800 clamp(20px,5vw,30px)/1.1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}.cta p{color:var(--mut);margin:0 0 20px}.cta a{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 26px;border-radius:999px;font:800 13px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.e{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NP</div><div class="sub">perfumería</div><h1>Catálogo 2025</h1>
+<p>Perfumes originales · Pregunta por precios y disponibilidad</p>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Buscar perfume o marca…" aria-label="Buscar">
+</div>
+<nav id="t1" class="tabs"></nav>
+<nav id="t2" class="tabs sm"></nav>
+<main id="g"></main>
+<section class="cta"><h2>¿Quieres asesoría personalizada?</h2><p>Cuéntanos qué buscas y te ayudamos a elegir tu perfume.</p><a href="https://wa.me/573015603198?text=Hola%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></section>
+<script>
+/* Sección(A árabe, N nicho, D diseñador)|Género(M, F, U)|Marca|Perfume|Descripción|Tamaños|Notas (se rellena con Fragantica) */
+var D=`A|U|Al Haramain|Amber Oud Gold Edition|Fragancia árabe de gran fijación y proyección.|60, 100, 120 y 200 ml|
+A|U|Al Haramain|Amber Oud Rouge|Fragancia dulce y acaramelada.|60 ml|
+A|U|Al Haramain|Amber Oud Ruby Edition|Un poco más dulce que la Rouge.|120 ml|
+A|M|Armaf|Club de Nuit Intense|Maderosa, dulce y muy masculina.|105 ml|Salida: limón, piña, bergamota, grosellas negras y manzana. Corazón: abedul, jazmín y rosa. Fondo: almizcle, ámbar gris, pachulí y vainilla.
+A|F|Armaf|Club de Nuit Woman|Dulce y fuerte, para mujer.|105 ml|
+A|U|Armaf|Untold|Dulce y acaramelada, unisex.|105 ml|
+D|F|Ariana Grande|Cloud|Dulce y gourmand.|100 ml|
+D|F|Ariana Grande|Thank U Next|Dulce y frutal.|100 ml|
+D|M|Armani|Acqua di Giò|Fresca, cítrica y clásica, para hombre.|100 y 200 ml|
+D|M|Armani|Armani Code|Maderosa con notas frutales, para hombre.|75 y 125 ml|
+D|M|Armani|Stronger With You|Dulce y maderosa, para hombre.|100 ml|
+D|M|Azzaro|Wanted|Dulce y maderosa, para hombre.|100 y 150 ml|
+N|U|Bharara|King|Dulce y oriental, unisex.|100 ml|
+D|M|Carolina Herrera|212 VIP Black|Maderosa y masculina.|—|
+D|F|Chanel|Coco Mademoiselle|Dulce, concentrada y seria. Solo EDP.|100 ml|
+N|M|Creed|Aventus|Dulce, para hombre.|100 ml|
+D|M|Dior|Sauvage|Cítrica y masculina. Viene en EDT, EDP, Perfume y Elixir.|Varios|Salida: bergamota de Calabria y pimienta. Corazón: pimienta de Sichuan, lavanda, pimienta rosa, vetiver, pachulí, geranio y elemí. Fondo: ambroxan, cedro y ládano.
+D|F|Dior|J’adore|Dulce y clásica, para mujer.|100 ml|
+D|M|Dior|Fahrenheit|Amaderada y especiada, para hombre.|100 y 200 ml|
+D|F|Dolce & Gabbana|Light Blue|Cítrica y femenina, EDP.|100 ml|
+D|M|Dolce & Gabbana|The One|Maderosa y masculina.|Varios|
+D|M|Hugo Boss|Bottled|Herbal y masculina.|100, 125 y 200 ml|
+D|F|Issey Miyake|L’Eau d’Issey|Cítrica y fresca, para mujer.|100 ml|
+D|M|Jean Paul Gaultier|Le Beau|Dulce y frutal, para hombre.|—|
+D|M|Jean Paul Gaultier|Scandal|Dulce y masculina. EDT y Le Parfum.|—|
+A|U|Lattafa|Khamrah|Maderosa y dulce, unisex.|—|Salida: canela, nuez moscada y bergamota. Corazón: dátiles, praliné, nardo y mahonial. Fondo: vainilla, haba tonka, amberwood, mirra, benjuí y akigalawood.
+A|F|Lattafa|Yara|Dulce y femenina.|—|
+A|M|Lattafa|Asad|Maderosa, cítrica y masculina.|—|
+D|M|Montblanc|Legend|Maderosa, cítrica y masculina.|—|
+D|M|Montblanc|Explorer|Dulce y maderosa, para hombre.|—|
+D|M|Paco Rabanne|One Million|Dulce, para hombre. EDT, EDP y Perfume.|100 y 200 ml|Salida: mandarina roja, pomelo y menta. Corazón: canela, notas especiadas y rosa. Fondo: ámbar, cuero, notas amaderadas y pachulí.
+D|M|Paco Rabanne|Invictus|Dulce y masculina.|100 y 150 ml|
+D|F|Paco Rabanne|Olympéa|Dulce y femenina.|Varias|
+N|F|Parfums de Marly|Delina|Floral y atalcada.|—|
+N|M|Parfums de Marly|Layton|Cálida y especiada, para hombre.|—|
+D|M|Ralph Lauren|Polo Blue EDT|Cítrica y masculina.|—|
+D|M|Versace|Eros|Dulce, para hombre. EDT y EDP.|100 y 200 ml|
+D|M|Versace|Dylan Blue|Dulce y masculina.|—|
+D|F|Viktor & Rolf|Flowerbomb|Dulce y floral, para mujer.|—|
+D|M|Viktor & Rolf|Spicebomb|Dulce y frutal, para hombre.|—|
+D|U|Tom Ford|Oud Wood|Maderosa, unisex.|Varios|
+N|U|Xerjoff|Erba Pura|Dulce y oriental, unisex.|—|
+N|U|Nishane|Hacivat|Cítrica, unisex.|—|
+N|U|Mancera|Instant Crush|Dulce y acaramelada, unisex.|120 ml|
+N|U|Montale|Arabians Tonka|Dulce y acaramelada, unisex.|100 ml|
+A|M|Al Haramain|L’Aventure|Fragancia dulce.|100 y 200 ml|
+A|U|Al Haramain|L’Aventure Blanche|Fragancia cítrica.|100 y 200 ml|
+A|F|Al Haramain|L’Aventure Femme|Fragancia maderosa y frutal.|100 y 200 ml|
+A|M|Al Haramain|L’Aventure Knight|Fragancia maderosa y herbal.|—|
+A|F|Al Haramain|L’Aventure Rose|Fragancia floral y cítrica.|100 y 200 ml|
+A|U|Orientica|Amber Rouge|Fragancia dulce y acaramelada.|80 ml|
+A|M|Orientica|Oud Saffron|Fragancia dulce.|80 ml|
+A|U|Orientica|Royal Amber|Fragancia dulce y oriental.|80 ml|
+A|M|Orientica|Royal Bleu|Fragancia cítrica y dulce.|80 ml|
+A|F|Orientica|Velvet Gold|Fragancia dulce y acaramelada.|80 ml|
+A|U|Orientica|Amber Noir|Fragancia herbal y cítrica.|80 ml|
+A|U|Orientica|Azzure Fantasy|Fragancia fresca y especiada.|80 ml|
+D|M|Animale|Animale Hombre|Fragancia clásica.|—|
+D|F|Animale|Animale Mujer|Fragancia clásica.|—|
+D|F|Ariana Grande|Sweet Like Candy|Fragancia dulce y cremosa.|100 ml|
+A|U|Armaf|Milestone|Fragancia herbal y cítrica.|105 ml|
+A|M|Armaf|Iconic|Fragancia cítrica y fresca.|—|
+A|U|Armaf|Sillage|Fragancia cítrica y aromática.|105 ml|
+A|F|Armaf|White Imperiale|Fragancia floral.|105 ml|
+D|F|Armani|Acqua di Gioia|Fragancia cítrica y fresca.|100 ml|
+D|F|Armani|My Way|Fragancia floral y frutal.|—|
+D|F|Armani|Sí|Fragancia dulce.|100 ml|
+D|F|Armani|Because It’s You|Fragancia dulce y concentrada.|100 ml|
+D|M|Azzaro|Azzaro|Fragancia maderosa y herbal.|100 ml|
+N|U|Bharara|Niche|Fragancia maderosa y cítrica.|100 ml|
+N|F|Bharara|Niche Femme|Fragancia floral y herbal.|100 ml|
+N|M|Bharara|Don|Fragancia cítrica y fresca.|100 ml|
+N|U|Bharara|Viking|Fragancia herbal, maderosa y cítrica.|100 ml|
+N|F|Bharara|Kashmir Rose|Fragancia floral.|—|
+D|F|Benetton|Paradiso Inferno Pink|Fragancia cítrica y fresca.|100 ml|
+D|M|Benetton|Cold|Fragancia cítrica y herbal.|—|
+D|F|Benetton|Sisterland|Fragancia dulce y frutal.|—|
+D|M|Benetton|Colors Green|Fragancia cítrica y herbal.|—|
+D|F|Benetton|Love Yourself|Fragancia floral y suave.|65 ml|
+N|U|Black Oud|By Drew|Fragancia frutal y cítrica.|50 ml|
+N|U|Black Oud|Oriental Elixir|Fragancia ahumada y ambarada.|50 ml|
+N|U|Black Oud|By Llermo|Fragancia frutal y especiada.|50 ml|
+N|U|Black Oud|Oud Vanilla|Fragancia dulce y ambarada.|50 ml|
+N|U|Dévier|Black Religion|Fragancia dulce.|80 ml|
+N|U|Dévier|Sandal Oud|Fragancia ambarada y maderosa.|80 ml|
+N|U|Dévier|Strong as Metal|Fragancia cítrica y especiada.|80 ml|
+N|U|Dévier|D’Exotic|Vienen varias fragancias diferentes.|100 ml|
+N|U|Mundus|Burj Khalifa|Fragancia maderosa.|50 ml|
+N|U|Mundus|Chichen Itza|Fragancia cítrica y maderosa.|50 ml|
+N|U|Mundus|Empire State|Fragancia floral y cítrica.|50 ml|
+N|U|Mundus|Taj Mahal|Fragancia frutal y atalcada.|50 ml|
+N|U|Mundus|Torre Eiffel|Fragancia frutal y floral.|50 ml|
+N|U|Bond No 9|Bleecker Street|Fragancia maderosa y frutal.|100 ml|
+N|U|Bond No 9|Chez Bond|Fragancia cítrica y fresca.|100 ml|
+N|F|Bond No 9|Greenwich Village|Fragancia dulce y frutal.|100 ml|
+N|M|Bond No 9|Lafayette Street|Fragancia dulce y gourmand.|100 ml|
+N|F|Bond No 9|Madison Avenue|Fragancia dulce y frutal.|100 ml|
+N|F|Bond No 9|Madison Square Park|Fragancia floral y cítrica.|100 ml|
+N|F|Bond No 9|NoLita|Fragancia cítrica y fresca.|100 ml|
+N|M|Bond No 9|The Scent of Peace Hombre|Fragancia maderosa y aromática.|100 ml|
+N|F|Bond No 9|The Scent of Peace Mujer|Fragancia cítrica y atalcada.|100 ml|
+N|U|Bond No 9|Signature|Fragancia ambarada y floral.|100 ml|
+N|M|Bond No 9|Wall Street|Fragancia maderosa y cítrica.|100 ml|
+D|F|Britney Spears|Fantasy|Fragancia acaramelada.|100 ml|
+D|F|Britney Spears|Fantasy Midnight|Fragancia dulce y floral.|100 ml|
+D|U|Bulgari|Línea Aqva|Fragancia cítrica y acuática.|100 ml|
+D|M|Bulgari|BLV|Fragancia atalcada y clásica.|—|
+D|F|Bulgari|Omnia Amethyste|Fragancia atalcada y suave.|65 ml|
+D|F|Bulgari|Omnia Crystalline|Fragancia cítrica.|65 ml|
+D|F|Bulgari|Omnia Paraiba|Fragancia dulce y tropical.|65 ml|
+D|F|Bulgari|Omnia Pink Sapphire|Fragancia dulce y frutal.|65 ml|
+D|F|Bulgari|Omnia Coral|Fragancia cítrica y floral.|65 ml|
+D|F|Burberry|Burberry Clásica|Fragancia dulce y concentrada.|—|
+D|F|Burberry|Weekend|Fragancia dulce y concentrada.|—|
+D|F|Burberry|Her|Fragancia dulce y frutal.|—|
+D|M|Burberry|Mr. Burberry|Fragancia cítrica.|—|
+D|M|Burberry|Touch|Fragancia cítrica y especiada.|—|
+D|F|Cacharel|Amor Amor|Fragancia floral, frutal y clásica.|—|
+D|F|Cacharel|Anaïs Anaïs|Fragancia floral y atalcada.|—|
+D|M|Calvin Klein|CK One|Fragancia maderosa y herbal.|100 y 200 ml|
+D|M|Calvin Klein|CK Free|Fragancia cítrica y fresca.|100 ml|
+D|M|Calvin Klein|Reveal|Fragancia dulce y maderosa.|—|
+D|F|Calvin Klein|CK IN2U Her|Fragancia cítrica.|100 y 150 ml|
+D|M|Calvin Klein|CK IN2U Him|Fragancia cítrica.|100 y 150 ml|
+D|M|Calvin Klein|CK One Shock Him|Fragancia dulce.|200 ml|
+D|F|Calvin Klein|CK One Shock Her|Fragancia dulce.|200 ml|
+D|U|Calvin Klein|Escape|Fragancia dulce y clásica.|—|
+D|U|Calvin Klein|Eternity|Fragancia dulce y clásica.|—|
+D|U|Calvin Klein|Obsession|Fragancia dulce y clásica.|—|
+D|F|Calvin Klein|Euphoria Mujer|Fragancia dulce y frutal.|—|
+D|M|Calvin Klein|Euphoria Men|Fragancia dulce y maderosa.|—|
+D|U|Carolina Herrera|212|Fragancia cítrica y suave.|—|
+D|U|Carolina Herrera|212 Sexy|Fragancia maderosa y floral.|—|
+D|F|Carolina Herrera|212 VIP Mujer|Fragancia dulce.|—|
+D|M|Carolina Herrera|212 VIP Men|Fragancia dulce.|—|
+D|F|Carolina Herrera|212 VIP Rosé|Fragancia floral.|—|
+D|M|Carolina Herrera|212 Heroes Men|Fragancia cítrica.|—|
+D|F|Carolina Herrera|212 Heroes Women|Fragancia floral y suave.|—|
+D|M|Carolina Herrera|CH Men|Fragancia maderosa.|—|
+D|F|Carolina Herrera|CH Women|Fragancia maderosa y floral.|—|
+D|M|Carolina Herrera|Bad Boy|Usualmente tenemos la colección completa, pregunta por la que más te guste.|—|
+D|F|Carolina Herrera|Good Girl|Usualmente tenemos la colección completa, pregunta por la que más te guste.|—|
+D|U|Carolina Herrera|Carolina Clásica|Fragancia dulce y clásica.|—|
+D|F|Cartier|Baiser Volé|Fragancia dulce y clásica.|—|
+D|M|Cartier|Declaration|Fragancia clásica.|—|
+D|M|Cartier|Pasha|Fragancia clásica.|—|
+D|M|Cartier|Pasha Noire Sport|Fragancia cítrica y maderosa.|—|
+D|M|Cartier|Santos|Fragancia herbal.|—|
+N|U|Creed|Millésime Imperial|Fragancia maderosa y aromática.|100 ml|
+N|M|Creed|Green Irish Tweed|Fragancia herbal.|100 ml|
+N|U|Creed|Silver Mountain Water|Fragancia cítrica.|100 ml|
+N|F|Creed|Aventus Her|Fragancia maderosa y floral.|75 ml|
+D|M|Dior|Dior Homme|Fragancia clásica.|—|
+D|F|Dior|Miss Dior|Fragancia floral.|—|
+D|M|Davidoff|Cool Water Man|Fragancia cítrica y fresca.|125 ml|
+D|F|Davidoff|Cool Water Woman|Fragancia cítrica.|100 ml|
+D|M|Diesel|Only the Brave|Fragancia dulce y frutal.|—|
+D|M|Diesel|Plus Plus Masculino|Fragancia dulce.|75 ml|
+D|F|Diesel|Plus Plus Femenino|Fragancia dulce.|75 ml|
+D|M|Issey Miyake|L’Eau d’Issey Pour Homme|Fragancia herbal.|125 y 200 ml|
+D|M|Issey Miyake|Nuit d’Issey|Fragancia maderosa.|125 ml|
+D|F|DKNY|Be Delicious|Fragancia dulce y frutal.|—|
+D|F|Dolce & Gabbana|L’Impératrice|Fragancia dulce y frutal.|—|
+D|M|Dolce & Gabbana|Pour Homme|Fragancia cítrica.|125 ml|
+D|M|Dolce & Gabbana|Intenso|Fragancia maderosa.|125 ml|
+D|M|Dolce & Gabbana|Light Blue Pour Homme|Fragancia cítrica y clásica.|125 ml|
+D|F|Dolce & Gabbana|Devotion|Fragancia dulce y frutal.|—|
+D|F|Dolce & Gabbana|The One Mujer|Fragancia dulce.|75 ml|
+D|M|Dolce & Gabbana|King|Fragancia cítrica.|—|
+N|U|Emmir Milano|Toscana|Fragancia ahumada.|—|
+N|U|Emmir Milano|Verona|Fragancia dulce y frutal.|—|
+N|U|Emmir Milano|Firenze|Fragancia cítrica y maderosa.|—|
+N|U|Emmir Milano|Genova|Fragancia floral y frutal.|—|
+N|U|Emmir Milano|Milano|Fragancia cítrica y herbal.|—|
+N|U|Emmir Milano|Palermo|Fragancia frutal y dulce.|—|
+N|U|Matai|Noor|Fragancia dulce y frutal.|—|
+N|U|Matai|Sabah|Fragancia floral y cítrica.|—|
+N|U|Matai|Nasim|Fragancia ahumada y maderosa.|—|
+N|U|Matai|Zenith|Fragancia dulce y frutal.|—|
+N|U|Matai|Sahara|Fragancia dulce y cálida.|—|
+D|F|Escada|Magnetismo|Fragancia dulce y clásica.|—|
+D|F|Estée Lauder|Pleasures|Fragancia floral y clásica.|—|
+D|U|Frank Olivier|Sun Java White|Fragancia cítrica y fresca.|75 ml|
+D|U|Frank Olivier|Sun Java Royal Oud|Fragancia dulce y oriental.|75 ml|
+D|U|Frank Olivier|Sun Java Rose Oud|Fragancia dulce.|75 ml|
+D|F|Givenchy|Amarige|Fragancia dulce y clásica.|—|
+D|F|Givenchy|Ange ou Démon|Fragancia dulce y floral.|—|
+D|F|Givenchy|Ange ou Démon Le Secret|Fragancia floral y cítrica.|—|
+D|M|Givenchy|Blue Label|Fragancia cítrica y clásica.|—|
+D|F|Givenchy|Organza|Fragancia dulce y clásica.|—|
+D|M|Givenchy|Pour Homme|Fragancia especiada.|—|
+D|F|Givenchy|L’Interdit|Fragancia dulce.|—|
+D|F|Givenchy|Very Irresistible|Fragancia floral.|—|
+D|M|Gucci|Guilty Hombre|Vienen varias referencias, pregunta por la tuya.|—|
+D|F|Gucci|Guilty Mujer|Vienen varias referencias, pregunta por la tuya.|—|
+D|F|Guess|Rosada|Fragancia dulce y floral.|—|
+D|M|Guess|Man|Fragancia fresca.|—|
+D|F|Guess|Marciano|Fragancia floral y dulce.|—|
+D|M|Halston|Z-14|Fragancia maderosa y clásica.|—|
+D|F|Halston|Halston Clásica|Fragancia dulce y concentrada.|—|
+D|M|Clinique|Happy Men|Fragancia cítrica y fresca.|100 ml|
+D|F|Clinique|Happy Women|Fragancia cítrica.|—|
+D|F|Clinique|Happy Heart|Fragancia cítrica y floral.|—|
+D|M|Hermès|Terre d’Hermès|Fragancia maderosa.|—|
+D|F|Hermès|Un Jardin sur le Nil|Fragancia cítrica y fresca.|—|
+D|M|Hugo Boss|Bottled Night|Fragancia maderosa.|—|
+D|M|Hugo Boss|Bottled Unlimited|Fragancia cítrica y fresca.|—|
+D|M|Hugo Boss|Just Different|Fragancia maderosa.|—|
+D|M|Hugo Boss|Boss Man|Fragancia cítrica.|—|
+D|M|Hugo Boss|The Scent|Fragancia dulce.|—|
+D|F|Hugo Boss|The Scent Her|Fragancia dulce.|—|
+D|M|Hugo Boss|Energise|Fragancia cítrica.|—|
+D|F|Hugo Boss|Boss XX|Fragancia dulce.|—|
+D|M|Hugo Boss|Boss XY|Fragancia dulce.|—|
+D|F|Hugo Boss|Boss Femme|Fragancia dulce y floral.|—|
+D|M|Hugo Boss|In Motion|Fragancia fresca.|—|
+N|U|Ilmin|Ilmin|Más de 50 referencias, todas huelen diferente. Extracto de perfume.|30 ml|
+N|U|Ahli|Canes|Fragancia maderosa.|60 ml|
+N|U|Ahli|Virgo|Fragancia dulce y maderosa.|60 ml|
+N|U|Ahli|Octans|Fragancia dulce.|60 ml|
+N|U|Ahli|Overdose|Fragancia dulce y oriental.|60 ml|
+N|M|Ahli|Taurus|Fragancia maderosa.|60 ml|
+N|U|Ahli|Vega|Fragancia dulce y frutal.|60 ml|
+N|F|Ahli|Corvus|Fragancia dulce y frutal.|60 ml|
+N|F|Ahli|Gemini|Fragancia frutal y floral.|60 ml|
+N|M|Ahli|Auriga|Fragancia dulce.|60 ml|
+N|U|Ahli|Alpha|Fragancia aromática.|60 ml|
+N|F|Ahli|Lyra|Fragancia atalcada y floral.|60 ml|
+N|U|Ahli|Karpos|Fragancia frutal y tropical.|60 ml|
+D|F|Jean Paul Gaultier|Classique Femme|Fragancia floral.|—|
+D|M|Jean Paul Gaultier|Classique Homme|Fragancia cítrica.|—|
+D|F|Jean Paul Gaultier|La Belle|Fragancia dulce y frutal.|—|
+D|F|Jean Paul Gaultier|Divine|Fragancia dulce y concentrada.|—|
+D|M|Jean Paul Gaultier|Le Beau Le Parfum|Fragancia dulce y concentrada.|—|
+D|M|Jean Paul Gaultier|Le Parfum|Fragancia maderosa.|—|
+D|M|Jean Paul Gaultier|Elixir|Fragancia dulce.|—|
+D|F|Jean Paul Gaultier|Scandal Femme|Fragancia dulce y frutal.|—|
+D|U|Jean Paul Gaultier|Paradise Garden|Fragancia frutal y cítrica.|—|
+D|F|Jennifer Lopez|Live|Fragancia dulce.|—|
+D|F|Jennifer Lopez|Live Luxe|Fragancia dulce.|—|
+D|F|Jennifer Lopez|Miami Glow|Fragancia frutal.|—|
+D|F|Jesús del Pozo|Halloween|Fragancia floral y clásica.|—|
+D|F|Jesús del Pozo|Halloween Blue Drop|Fragancia cítrica.|—|
+D|M|Jimmy Choo|Man Intense|Fragancia maderosa.|—|
+D|F|Jimmy Choo|Blossom|Fragancia dulce.|—|
+D|F|Juicy Couture|Viva la Juicy|Fragancia dulce.|—|
+D|F|Juicy Couture|Viva la Juicy Gold|Fragancia frutal.|—|
+D|F|Juicy Couture|Viva la Juicy Noir|Fragancia floral.|—|
+D|F|Katy Perry|Meow|Fragancia dulce y acaramelada.|—|
+D|F|Kenzo|Amour|Fragancia ambarada.|—|
+D|F|Kenzo|Flower|Fragancia atalcada.|—|
+D|M|Lacoste|Challenge|Fragancia cítrica.|—|
+D|M|Lacoste|Essential|Fragancia cítrica y clásica.|—|
+D|M|Lacoste|Panache Hombre|Fragancia dulce.|—|
+D|F|Lacoste|Panache Mujer|Fragancia dulce.|—|
+D|M|Lacoste|Noir|Fragancia maderosa.|—|
+D|F|Lacoste|Sparkling|Fragancia dulce y frutal.|—|
+D|M|Lacoste|White|Fragancia cítrica y fresca.|—|
+D|M|Lacoste|Fraîche|Fragancia cítrica y fresca.|—|
+D|M|Lacoste|Jaune|Fragancia cítrica y frutal.|—|
+D|F|Lacoste|Touch of Pink|Fragancia floral y clásica.|—|
+D|F|Lacoste|Eau|Fragancia floral y atalcada.|—|
+D|M|Lacoste|Red|Fragancia cítrica.|—|
+D|F|Lancôme|La Vie Est Belle|Fragancia dulce.|100 ml|
+D|F|Lancôme|Miracle|Fragancia floral.|—|
+D|F|Lancôme|Trésor La Nuit|Fragancia dulce.|—|
+A|M|Lattafa|Oud for Glory|Fragancia maderosa y cítrica.|—|
+A|U|Lattafa|Amethyst|Fragancia maderosa y floral.|—|
+A|U|Lattafa|Sublime|Fragancia frutal y dulce.|—|
+A|U|Lattafa|Honor & Glory|Fragancia dulce y cálida.|—|
+A|F|Lattafa|Fakhar Rose|Fragancia dulce y concentrada.|—|
+A|M|Lattafa|Fakhar|Fragancia maderosa y fresca.|—|
+A|U|Lattafa|Fakhar Gold|Fragancia dulce.|—|
+A|F|Lattafa|Mayar|Fragancia frutal.|—|
+A|F|Lattafa|Natural Intense|Fragancia cítrica y floral.|—|
+A|F|Lattafa|Cherry Intense|Fragancia frutal y dulce.|—|
+A|U|Lattafa|Ajwad|Fragancia dulce y concentrada.|—|
+A|U|Lattafa|Pink to Pink|Fragancia frutal y dulce.|—|
+A|U|Lattafa|Qahwa|Fragancia dulce y cálida.|—|Salida: canela, cardamomo y jengibre. Corazón: praliné, frutas confitadas y flores blancas. Fondo: vainilla, café, haba tonka, benjuí y almizcle.
+A|F|Lattafa|Yara Tous|Fragancia frutal y tropical.|—|
+A|F|Lattafa|Yara Candy|Fragancia dulce y gourmand.|—|
+A|M|Lattafa|Asad Zanzibar|Fragancia tropical y dulce.|—|
+A|M|Lattafa|Al Qiam Gold|Fragancia maderosa y concentrada.|—|
+A|U|Lattafa|Safeer|Fragancia cítrica y frutal.|—|
+A|U|Lattafa|Wazeer|Fragancia dulce y maderosa.|—|
+A|U|Lattafa|Ameer|Fragancia maderosa y especiada.|—|
+A|U|Lattafa|Musamam White|Fragancia dulce y frutal.|—|
+A|U|Lattafa|Musamam|Fragancia maderosa.|—|
+A|U|Lattafa|Eclaire|Fragancia dulce y gourmand.|—|
+A|U|Lattafa|Maharjan Gold|Fragancia maderosa y ahumada.|—|
+A|M|Lattafa|His Confession|Fragancia cítrica.|—|
+A|F|Lattafa|Her Confession|Fragancia dulce y avainillada.|—|
+A|F|Lattafa|Teriaq|Fragancia dulce y acaramelada.|—|
+D|M|Liz Claiborne|Curve Hombre|Fragancia dulce y clásica.|75, 125 y 200 ml|
+D|F|Liz Claiborne|Curve Mujer|Fragancia floral y clásica.|75, 125 y 200 ml|
+D|M|Loewe|Loewe 7|Fragancia maderosa y ahumada.|—|
+D|M|Loewe|Solo Loewe|Fragancia maderosa y herbal.|—|
+D|U|Louis Vuitton|Sables Roses|Fragancia floral y concentrada.|100 ml|
+D|U|Louis Vuitton|Ombre Nomade|Fragancia maderosa y ambarada.|100 ml|
+D|U|Louis Vuitton|Pacific Chill|Fragancia frutal y tropical.|100 ml|
+N|M|Mancera|Black Line|Fragancia cítrica y aromática.|120 ml|
+N|U|Mancera|Gold Incense|Fragancia dulce.|120 ml|
+N|U|Mancera|Crazy for Oud|Fragancia maderosa y dulce.|120 ml|
+N|F|Mancera|Feminity|Fragancia floral y dulce.|120 ml|
+N|U|Mancera|Jardin Exclusif|Fragancia dulce.|120 ml|
+N|M|Mancera|Red Tobacco|Fragancia maderosa.|120 ml|
+N|U|Mancera|Silver Blue|Fragancia cítrica y fresca.|120 ml|
+N|M|Mancera|Cedrat Boise|Fragancia maderosa y suave.|120 ml|
+N|M|Mancera|Intense Cedrat Boise|Fragancia maderosa.|120 ml|
+N|U|Mancera|Roses Vanille|Fragancia dulce y acaramelada.|120 ml|
+N|F|Montale|Intense Roses Musk|Fragancia floral.|100 ml|
+N|U|Montale|Sensual Instinct|Fragancia dulce.|100 ml|
+N|M|Montale|Aoud Night|Fragancia cítrica.|100 ml|
+N|U|Montale|Aqua Gold|Fragancia cítrica y maderosa.|100 ml|
+N|F|Montale|Crazy in Love|Fragancia floral.|100 ml|
+N|U|Montale|Intense Café|Fragancia dulce y acaramelada.|100 ml|
+N|F|Montale|Roses Musk|Fragancia floral.|100 ml|
+N|U|Montale|Starry Nights|Fragancia floral y atalcada.|100 ml|
+N|U|Montale|Pure Love|Fragancia frutal y fresca.|100 ml|
+N|U|Montale|Oud Pashmina|Fragancia cítrica y oriental.|100 ml|
+N|U|Montale|Full Incense|Fragancia maderosa y ahumada.|100 ml|
+N|U|Montale|Aoud Leather|Fragancia maderosa y dulce.|100 ml|
+N|U|Montale|Aqua Palma|Fragancia cítrica y fresca.|100 ml|
+N|U|Montale|Fantastic Oud|Fragancia ambarada y maderosa.|100 ml|
+D|F|Marc Jacobs|Daisy|Fragancia dulce y floral.|—|
+D|F|Marc Jacobs|Daisy So Fresh|Fragancia floral y suave.|—|
+A|F|Matin Martin|Lady Roza|Fragancia floral y atalcada.|100 ml|
+A|M|Matin Martin|Shahama|Fragancia maderosa.|100 ml|
+D|M|Montblanc|Emblem|Fragancia maderosa.|—|
+D|M|Montblanc|Emblem Intense|Fragancia dulce.|—|
+D|M|Montblanc|Emblem Absolu|Fragancia frutal y maderosa.|—|
+D|F|Montblanc|Individuelle|Fragancia dulce y maderosa.|—|
+D|M|Montblanc|Individuel|Fragancia dulce.|—|
+D|M|Montblanc|Explorer Ultra Blue|Fragancia cítrica y maderosa.|—|
+D|M|Montblanc|Explorer Platinum|Fragancia maderosa.|—|
+D|M|Montblanc|Legend Spirit|Fragancia cítrica y fresca.|—|
+D|M|Montblanc|Legend Night|Fragancia maderosa y dulce.|—|
+D|M|Montblanc|Legend Red|Fragancia cítrica.|—|
+D|M|Montblanc|Legend Blue|Fragancia cítrica y maderosa.|—|
+D|F|Montblanc|Presence Mujer|Fragancia dulce y maderosa.|—|
+D|M|Montblanc|Presence Hombre|Fragancia cítrica y herbal.|—|
+D|M|Montblanc|Starwalker|Fragancia maderosa.|—|
+D|F|Montblanc|Emblem L’Eau|Fragancia cítrica y floral.|—|
+D|F|Montblanc|Signature|Fragancia dulce y gourmand.|—|
+D|F|Moschino|Fresh Pink|Fragancia floral.|—|
+D|F|Moschino|Fresh Couture|Fragancia cítrica y floral.|—|
+D|F|Moschino|Fresh Gold|Fragancia dulce y frutal.|—|
+D|F|Moschino|So Real|Fragancia cítrica y aromática.|—|
+D|F|Moschino|Funny|Fragancia cítrica y floral.|—|
+D|F|Moschino|I Love Love|Fragancia cítrica.|—|
+D|F|Moschino|Bubblegum|Fragancia dulce y gourmand.|—|
+D|F|Moschino|Toy 2|Fragancia dulce y frutal.|—|
+D|M|Moschino|Toy Boy|Fragancia maderosa y cítrica.|—|
+D|U|Moschino|Toy Pearl|Fragancia cítrica y fresca.|—|
+D|F|Narciso Rodriguez|For Her|Fragancia floral.||
+D|M|Nautica|Classic|Fragancia cítrica y clásica.|—|
+D|M|Nautica|Blue|Fragancia cítrica y suave.|—|
+D|M|Nautica|Blue Sail|Fragancia cítrica y fresca.|—|
+D|M|Nautica|Voyage|Fragancia cítrica y fresca.|—|
+D|F|Nina Ricci|Nina|Ediciones limitadas, siempre con frasco en forma de manzana. Pregunta por la tuya.|—|
+D|F|Oscar de la Renta|Oscar|Fragancia floral y clásica.|—|
+D|M|Oscar de la Renta|Pour Lui|Fragancia cítrica y clásica.|—|
+D|M|Paco Rabanne|Lucky|Fragancia cítrica y maderosa.|—|
+D|M|Paco Rabanne|Royal|Fragancia cítrica y aromática.|—|
+D|M|Paco Rabanne|Gold|Fragancia maderosa y especiada.|—|
+D|M|Paco Rabanne|Elixir|Fragancia dulce y concentrada.|—|
+D|M|Paco Rabanne|Legend|Fragancia dulce y frutal.|—|
+D|M|Paco Rabanne|Platinum|Fragancia dulce y herbal.|—|
+D|M|Paco Rabanne|Victory EDP Extreme|Fragancia dulce y especiada.|—|
+D|M|Paco Rabanne|Victory Parfum|Fragancia dulce y especiada.|—|
+D|M|Paco Rabanne|Victory Elixir|Fragancia dulce.|—|
+D|M|Paco Rabanne|Black XS Hombre|Fragancia dulce y clásica.|—|
+D|M|Paco Rabanne|Pure Black XS|Fragancia dulce.|—|
+D|M|Paco Rabanne|Ultraviolet Hombre|Fragancia dulce y clásica.|—|
+D|M|Paco Rabanne|Phantom|Fragancia frutal.|—|
+D|M|Paco Rabanne|Phantom Parfum|Fragancia maderosa.|—|
+D|M|Paco Rabanne|Phantom Intense|Fragancia frutal y dulce.|—|
+D|F|Paco Rabanne|Lady Million|Fragancia dulce.|—|
+D|F|Paco Rabanne|Lady Empire|Fragancia floral.|—|
+D|F|Paco Rabanne|Lady Fabulous|Fragancia dulce.|—|
+D|F|Paco Rabanne|Lady Royal|Fragancia dulce y floral.|—|
+D|F|Paco Rabanne|Black XS Mujer|Fragancia dulce y clásica.|—|
+D|F|Paco Rabanne|Pure XS|Fragancia dulce y acaramelada.|—|
+D|F|Paco Rabanne|Fame|Fragancia dulce y maderosa.|—|
+D|F|Paco Rabanne|Fame Blooming Pink|Fragancia dulce y frutal.|—|
+D|F|Paco Rabanne|Fame Parfum|Fragancia dulce y concentrada.|—|
+D|F|Paco Rabanne|Ultraviolet Mujer|Fragancia dulce y clásica.|—|
+D|M|Paris Hilton|Paris Hilton Hombre|Fragancia clásica.|—|
+D|F|Paris Hilton|Paris Hilton Mujer|Fragancia floral.|—|
+D|F|Paris Hilton|Heiress|Fragancia dulce.|—|
+D|F|Paris Hilton|Can Can|Fragancia dulce.|—|
+D|F|Paris Hilton|Gold Rush|Fragancia dulce.|—|
+D|F|Paris Hilton|Pink Rush|Fragancia dulce y floral.|—|
+D|F|Paris Hilton|Platinum Rush|Fragancia dulce.|—|
+D|F|Paris Hilton|Rosé Rush|Fragancia dulce y floral.|—|
+D|F|Paris Hilton|Luxe Rush|Fragancia dulce y concentrada.|—|
+D|F|Paris Hilton|Ruby Rush|Fragancia dulce y frutal.|—|
+D|M|Perry Ellis|360 Hombre|Fragancia clásica.|—|
+D|F|Perry Ellis|360 Mujer|Fragancia maderosa.|—|
+D|F|Perry Ellis|360 Purple|Fragancia floral.|—|
+D|F|Perry Ellis|360 Coral|Fragancia floral.|—|
+D|M|Perry Ellis|360 Red Hombre|Fragancia cítrica.|—|
+D|F|Perry Ellis|360 Red Mujer|Fragancia dulce.|—|
+D|F|Prada|Línea Candy|Línea extensa, usualmente dulces y femeninas. Pregunta por la tuya.|—|
+D|M|Prada|Luna Rossa|Vienen varias versiones, pregunta por la tuya.|—|
+D|M|Ralph Lauren|Polo|Fragancia herbal y clásica.|—|
+D|M|Ralph Lauren|Polo Blue EDP|Fragancia cítrica.|—|
+D|F|Ralph Lauren|Big Pony #2|Fragancia dulce y frutal.|—|
+D|M|Ralph Lauren|Polo Red|Fragancia cítrica y frutal.|—|
+D|M|Ralph Lauren|Polo Black|Fragancia maderosa y clásica.|—|
+A|U|Rasasi|Jasmine Wisp|Fragancia floral y oriental.|—|
+A|M|Rasasi|Hawas|Fragancia dulce.|—|
+N|F|Parfums de Marly|Delina Exclusif|Fragancia floral, atalcada y concentrada.|—|
+N|F|Parfums de Marly|Delina La Rosée|Fragancia floral, atalcada y suave.|—|
+N|F|Parfums de Marly|Oriana|Fragancia dulce y avainillada.|—|
+N|U|Parfums de Marly|Galloway|Fragancia cítrica y aromática.|—|
+N|M|Parfums de Marly|Kalan|Fragancia ambarada y especiada.|—|
+N|M|Parfums de Marly|Layton Exclusif|Fragancia ambarada y maderosa.|—|
+D|M|Salvatore Ferragamo|Acqua Essenziale|Fragancia cítrica y fresca.|—|
+D|M|Salvatore Ferragamo|Acqua Essenziale Blue|Fragancia cítrica y concentrada.|—|
+D|M|Salvatore Ferragamo|Uomo Signature|Fragancia dulce y maderosa.|—|
+D|M|Salvatore Ferragamo|F by Ferragamo|Fragancia herbal.|—|
+D|M|Salvatore Ferragamo|F by Ferragamo Black|Fragancia maderosa.|—|
+D|M|Salvatore Ferragamo|Free Time|Fragancia cítrica y fresca.|—|
+D|F|Salvatore Ferragamo|Amo|Fragancia frutal.|—|
+D|F|Salvatore Ferragamo|Amo Flowerful|Fragancia floral.|—|
+D|F|Salvatore Ferragamo|Incanto Charms|Fragancia floral.|—|
+D|F|Salvatore Ferragamo|Incanto Bloom|Fragancia dulce.|—|
+D|F|Salvatore Ferragamo|Incanto Shine|Fragancia floral.|—|
+D|F|Salvatore Ferragamo|Signorina|Vienen varias versiones, todas para mujer.|—|
+D|F|Sofia Vergara|Love|Fragancia dulce.|—|
+D|F|Sofia Vergara|Sofia|Fragancia dulce.|—|
+D|F|Sofia Vergara|Tempting|Fragancia floral.|—|
+A|U|Swiss Arabian|Shaghaf Oud|Fragancia dulce y oriental.|—|
+D|M|Victorinox|Swiss Army Herbal|Fragancia herbal.|—|
+D|M|Victorinox|Swiss Army Cítrica|Fragancia cítrica.|—|
+D|F|Victorinox|Swiss Army Mujer|Fragancia floral.|—|
+D|F|Thierry Mugler|Angel|Fragancia dulce.|50 y 100 ml|
+D|M|Thierry Mugler|Angel Men|Fragancia dulce.|—|
+D|F|Thierry Mugler|Angel Nova|Fragancia floral.|—|
+D|M|Tom Ford|Ombré Leather|Fragancia maderosa.|—|
+D|F|Tom Ford|Rose Prick|Fragancia floral.|—|
+D|F|Tommy Hilfiger|Tommy Girl|Fragancia floral.|—|
+D|M|Tommy Hilfiger|Tommy|Fragancia herbal.|—|
+D|M|Tommy Hilfiger|Impact|Fragancia cítrica.|—|
+D|M|Tous|Man Intense|Fragancia maderosa.|—|
+D|M|Tous|Man|Fragancia cítrica.|—|
+D|M|Tous|Man Sport|Fragancia fresca.|—|
+D|F|Tous|Touch|Fragancia maderosa y floral.|—|
+D|F|Tous|Tous|Fragancia floral.|—|
+D|F|Tous|Tous Gold|Fragancia maderosa.|—|
+D|F|Tous|L’Eau|Fragancia floral y atalcada.|—|
+D|F|Tous|Gems Power|Fragancia floral.|—|
+D|F|Tous|More More Pink|Fragancia frutal.|—|
+D|F|Tous|Your Powers|Fragancia dulce y frutal.|—|
+D|F|Tous|Kids Niña|Fragancia floral.|—|
+D|M|Tous|Kids Niño|Fragancia cítrica.|—|
+D|M|Versace|Pour Homme|Fragancia cítrica y clásica.|—|
+D|M|Versace|Blue Jeans Hombre|Fragancia cítrica y clásica.|—|
+D|M|Versace|Fraîche|Fragancia cítrica.|—|
+D|M|Versace|Eros Flame|Fragancia dulce.|—|
+D|M|Versace|Eros Energy|Fragancia cítrica y fresca.|—|
+D|F|Versace|Eros Femme|Fragancia maderosa y dulce.|—|
+D|F|Versace|Blue Jeans Mujer|Fragancia floral.|—|
+D|F|Versace|Bright Crystal|Fragancia floral.|—|
+D|F|Versace|Versense|Fragancia cítrica.|—|
+D|F|Versace|Dylan Turquoise|Fragancia cítrica.|—|
+D|F|Versace|Dylan Purple|Fragancia dulce y frutal.|—|
+D|F|Valentino|Donna|Fragancia dulce.|—|
+D|M|Valentino|Uomo|Fragancia dulce.|—|
+D|M|Antonio Banderas|Blue Seduction Hombre|Fragancia cítrica.|—|
+D|F|Antonio Banderas|Blue Seduction Mujer|Fragancia floral.|—|
+D|M|Antonio Banderas|King of Seduction|Fragancia dulce.|—|
+D|M|Antonio Banderas|King Absolute|Fragancia dulce.|—|
+D|M|Antonio Banderas|Icon EDT|Fragancia cítrica.|—|
+D|M|Antonio Banderas|Icon EDP|Fragancia maderosa.|—|
+D|F|Antonio Banderas|Icon Mujer|Fragancia floral.|—|
+D|M|Reyane Tradition|Insurrection|Fragancia clásica.|—|
+N|F|Alexandre J|Morning Muscs|Fragancia floral y maderosa.|100 ml|
+N|U|Alexandre J|Black Muscs|Fragancia dulce.|100 ml|
+N|F|Casamorati|La Tosca|Fragancia floral.|—|
+N|F|Casamorati|Bouquet Ideale|Fragancia dulce y frutal.|—|
+N|U|Clive Christian|Hedonistic|Fragancia ambarada.|—|
+N|U|Clive Christian|Rock Rose|Fragancia dulce.|—|
+N|U|Kajal|Lamar|Fragancia dulce y frutal.|—|
+N|U|Kajal|Almaz|Fragancia frutal.|—|
+N|F|Kajal|Dahab|Fragancia dulce.|—|
+N|U|Nishane|Tero|Fragancia fresca.|—|
+N|U|Nasomatto|Baraonda|Fragancia alicorada y dulce, elaborada con alcohol comestible.|—|
+N|U|Nasomatto|Blamage|Fragancia amaderada y almizclada.|—|
+N|U|Nasomatto|Fantomas|Fragancia dulce y especiada.|—|
+N|U|Orto Parisi|Megamare|Fragancia marina y cítrica.|—|
+N|U|Orto Parisi|Boccanera|Fragancia dulce y maderosa.|—|
+N|U|Orto Parisi|Bergamask|Fragancia cítrica y herbal.|—|
+N|U|Tiziana Terenzi|Gumin|Fragancia cítrica.|—|
+N|U|Tiziana Terenzi|Libra / Andromeda|Fragancia ambarada.|—|`.split("\n").map(function(l){var p=l.split("|");return{c:p[0],g:p[1],b:p[2],n:p[3],d:p[4],s:p[5],t:p[6]||""}});
+var g=document.getElementById("g"),q=document.getElementById("q"),t1=document.getElementById("t1"),t2=document.getElementById("t2");
+var C={A:"Perfumería árabe",N:"Nicho",D:"Diseñador"},G={M:"Masculino",F:"Femenino",U:"Unisex"},cs="A",gs="M",bs="";
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cnt(c,g){return D.filter(function(x){return x.c===c&&(!g||x.g===g)}).length}
+function tabs(el,map,cur,fn,cf){el.innerHTML=Object.keys(map).map(function(k){return '<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+map[k]+' ('+cf(k)+')</button>'}).join("");
+  el.querySelectorAll("button").forEach(function(b){b.onclick=function(){fn(b.dataset.k)}})}
+function draw(){
+  var t=q.value.toLowerCase().trim(),r;
+  t1.style.display=t2.style.display=t?"none":"flex";
+  if(t){r=D.filter(function(x){return(x.b+" "+x.n).toLowerCase().indexOf(t)>-1})}
+  else{tabs(t1,C,cs,function(k){cs=k;bs="";draw()},function(k){return cnt(k)});
+    tabs(t2,G,gs,function(k){gs=k;bs="";draw()},function(k){return cnt(cs,k)});
+    r=D.filter(function(x){return x.c===cs&&x.g===gs});
+    if(!bs){var bl=r.map(function(x){return x.b}).filter(function(v,i,a){return a.indexOf(v)===i}).sort();
+      g.innerHTML=bl.length?bl.map(function(b){var n=r.filter(function(x){return x.b===b}).length;return '<button class="c bk" data-b="'+esc(b)+'"><div class="n">'+esc(b)+'</div><div class="s">'+n+(n>1?' perfumes':' perfume')+'</div></button>'}).join(""):'<p class="e">Estamos cargando esta sección.</p>';
+      g.querySelectorAll(".bk").forEach(function(e){e.onclick=function(){bs=e.dataset.b;draw();window.scrollTo(0,0)}});return}
+    r=r.filter(function(x){return x.b===bs})}
+  r.sort(function(a,b){return(a.b+a.n).localeCompare(b.b+b.n)});
+  g.innerHTML=(bs&&!t?'<button class="back">← Marcas</button>':'')+(r.length?r.map(function(x){
+    return '<article class="c"><div class="b">'+esc(x.b)+(t?' · '+C[x.c]+' · '+G[x.g]:'')+'</div><div class="n">'+esc(x.n)+'</div><p class="d">'+esc(x.d)+'</p>'+(x.t?'<p class="nt"><b>Notas:</b> '+esc(x.t)+'</p>':'')+'<div class="s">'+esc(x.s)+'</div></article>'
+  }).join(""):'<p class="e">'+(t?'No encontramos ese perfume. Escríbenos y lo buscamos.':'Estamos cargando esta sección.')+'</p>');
+}
+q.addEventListener("input",draw);g.addEventListener("click",function(e){if(e.target.classList.contains("back")){bs="";draw()}});draw();
+</script>
+</body>
+</html>
